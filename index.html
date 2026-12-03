@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConVos SpA · Licencias, respaldos Veeam y desarrollo de software</title>
+<meta name="description" content="ConVos SpA: ciberseguridad, apoyo al cumplimiento de la Ley 21.719 de protección de datos, licencias, monitoreo, respaldos con Veeam y desarrollo de software a medida en Chile.">
+<meta property="og:title" content="ConVos SpA · Tecnología con vos">
+<meta property="og:description" content="Ciberseguridad, cumplimiento de la ley de datos, respaldos y desarrollo a medida para empresas en Chile.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#10233D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310233D'/%3E%3Cpath d='M41 22a14 14 0 1 0 0 20' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='32' r='4' fill='%233FB5A8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10233D;      /* azul tinta: texto y fondos oscuros */
+    --steel:#4A5B70;    /* texto secundario */
+    --line:#D5DCE3;     /* divisores */
+    --mist:#EEF2F5;     /* fondos suaves */
+    --paper:#FFFFFF;
+    --teal:#1C7C7D;     /* acento */
+    --teal-lt:#3FB5A8;  /* acento sobre fondo oscuro */
+    --cobalt:#2F62D8;   /* segundo acento */
+    --cobalt-lt:#7FA3F5;
+    --teal-tint:#E2F2F0;
+    --cobalt-tint:#E7EEFC;
+    --sun:#F2B33D;      /* detalle cálido */
+    --max:1160px;
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--teal-lt);outline-offset:3px;border-radius:4px}
+
+  /* Header */
+  .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em}
+  .logo small{font-weight:500;color:var(--steel);font-size:14px;letter-spacing:0}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:28px;align-items:center}
+  nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--steel);white-space:nowrap}
+  nav a:hover{color:var(--ink)}
+  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:var(--r);background:var(--ink);color:#fff;border:1px solid var(--ink);transition:background .15s}
+  .btn:hover{background:var(--teal);border-color:var(--teal)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--ink);background:transparent}
+  nav .btn{color:#fff;padding:9px 16px}
+  nav .portal{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;border:1px solid var(--line);border-radius:var(--r);padding:8px 14px}
+  nav .portal::before{content:"";width:12px;height:12px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310233D' stroke-width='2.6' stroke-linecap='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
+  nav .portal:hover{border-color:var(--ink)}
+  .svc-index{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .svc-index a{display:inline-block;text-decoration:none;font-size:14px;font-weight:500;color:var(--steel);background:var(--mist);border-radius:20px;padding:6px 13px}
+  .svc-index a:hover{color:var(--ink);background:var(--line)}
+  .portal-box{margin-top:32px;padding:22px 24px;border:1px solid var(--line);border-radius:12px}
+  .portal-box h3{margin:0 0 4px;font-size:18px}
+  .portal-box p{margin:0 0 14px;color:var(--steel);font-size:15px}
+  .svc{scroll-margin-top:84px}
+  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+
+  /* Hero */
+  .hero{padding:88px 0 96px;border-bottom:1px solid var(--line)}
+  .hero .wrap{display:block}
+  .hero .wrap>div{max-width:760px}
+  h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 28px}
+  h1 .con{display:block;color:var(--steel);font-weight:500}
+  .lead{font-size:20px;color:var(--steel);max-width:34em;margin:0 0 36px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Panel de puntos de restauración */
+  .panel{background:var(--ink);color:#DCE5EE;border-radius:16px;padding:26px 26px 22px;box-shadow:0 30px 60px -30px rgba(16,35,61,.55)}
+  .panel h2{font-size:15px;font-weight:600;margin:0;color:#fff}
+  .panel .sub{font-size:13px;color:#8FA3B8;margin:2px 0 20px}
+  .points{list-style:none;margin:0;padding:0;position:relative}
+  .points::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:#24405F}
+  .points li{position:relative;display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:9px 0;font-size:14px}
+  .points .dot{width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--teal-lt);position:relative;z-index:1}
+  .points li:first-child .dot{background:var(--teal-lt)}
+  .points .when{color:#fff;font-weight:500}
+  .points .what{display:block;color:#8FA3B8;font-size:12.5px}
+  .points .ok{font-size:12.5px;font-weight:600;color:var(--teal-lt);background:rgba(63,181,168,.12);padding:3px 9px;border-radius:20px}
+  .panel .foot{margin-top:16px;padding-top:14px;border-top:1px solid #24405F;display:flex;justify-content:space-between;font-size:13px;color:#8FA3B8}
+  .panel .foot strong{color:#fff;font-weight:600}
+  @media (prefers-reduced-motion:no-preference){
+    .points li{opacity:0;transform:translateY(6px);animation:in .5s ease forwards}
+    .points li:nth-child(1){animation-delay:.25s}.points li:nth-child(2){animation-delay:.4s}
+    .points li:nth-child(3){animation-delay:.55s}.points li:nth-child(4){animation-delay:.7s}
+    .points li:nth-child(5){animation-delay:.85s}
+    @keyframes in{to{opacity:1;transform:none}}
+  }
+
+  /* Secciones */
+  section.block{padding:96px 0}
+  .head{max-width:640px;margin-bottom:48px}
+  h2.title{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0 0 14px}
+  .head p{color:var(--steel);margin:0;font-size:18px}
+
+  /* Servicios como filas */
+  .services{border-top:1px solid var(--line)}
+  .svc{display:grid;grid-template-columns:5fr 7fr;gap:48px;padding:40px 0;border-bottom:1px solid var(--line)}
+  .svc h3{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+  .svc .tag{color:var(--teal);font-weight:600;font-size:15px;margin:0}
+  .svc p{margin:0 0 16px;color:var(--steel)}
+  .svc ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+  .svc li{padding-left:22px;position:relative;font-size:16px}
+  .svc li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--teal)}
+
+  /* Marcas */
+  .brands{background:var(--mist)}
+  .brands .wrap{display:flex;align-items:center;gap:40px;flex-wrap:wrap;padding-top:36px;padding-bottom:36px}
+  .brands p{margin:0;color:var(--steel);font-size:15px;max-width:240px}
+  .brands ul{list-style:none;margin:0;padding:0;display:flex;gap:36px;flex-wrap:wrap}
+  .brands li{font-size:22px;font-weight:700;letter-spacing:-.01em;color:#5D6E82;display:flex;flex-direction:column;line-height:1.15}
+  .brands li small{font-size:13px;font-weight:600;color:var(--teal);letter-spacing:0;margin-top:5px;background:#fff;border:1px solid rgba(28,124,125,.35);border-radius:20px;padding:2px 9px}
+  .brands ul{row-gap:18px;column-gap:32px;align-items:flex-start}
+  .brands p{flex:none}
+
+  /* Proceso: es una secuencia real */
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
+  .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}
+  .steps li::before{content:"Paso " counter(s);display:block;font-size:14px;font-weight:600;color:var(--teal);margin-bottom:8px}
+  .steps h3{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+  .steps p{margin:0;color:var(--steel);font-size:16px}
+
+  /* Por qué */
+  .why{background:var(--mist)}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 64px}
+  .why-grid h3{font-size:20px;margin:0 0 8px}
+  .why-grid p{margin:0;color:var(--steel);font-size:16px}
+
+  /* Ciberseguridad y cumplimiento */
+  .sec{background:var(--ink);color:#DCE5EE}
+  .sec h2.title{color:#fff;font-size:clamp(34px,4.4vw,56px);max-width:15em}
+  .sec .head{max-width:760px}
+  .sec .head p{color:#A9B9CA}
+  .sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .sec-col{border:1px solid #24405F;border-radius:16px;padding:32px}
+  .sec-col h3{color:#fff;font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+  .sec-col .law{display:inline-block;font-size:13px;font-weight:600;color:var(--teal-lt);border:1px solid rgba(63,181,168,.4);border-radius:20px;padding:3px 11px;margin-bottom:14px}
+  .sec-col p{color:#A9B9CA;margin:0 0 18px;font-size:16px}
+  .sec-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .sec-col li{padding-left:26px;position:relative;color:#E6EDF4;font-size:16px}
+  .sec-col li::before{content:"";position:absolute;left:0;top:.35em;width:14px;height:14px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233FB5A8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E")}
+  .essential{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:rgba(63,181,168,.08);border:1px solid rgba(63,181,168,.35);border-radius:16px;padding:28px 32px}
+  .essential svg{width:52px;height:52px}
+  .essential h3{color:#fff;font-size:21px;margin:0 0 6px}
+  .essential p{margin:0;color:#C3D1DE;font-size:16px}
+  .sec .fine{margin:20px 0 0;font-size:13px;color:#8FA3B8}
+  .badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--steel)}
+  .badge strong{color:var(--ink);display:block;font-size:15px}
+  .badge svg{flex:none}
+  .panel .warn{color:#F2C46D;background:rgba(242,196,109,.12)}
+
+  /* Contacto */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .contact dl{margin:28px 0 0}
+  .contact dt{font-size:14px;color:var(--steel)}
+  .contact dd{margin:0 0 18px;font-size:19px;font-weight:600}
+  .contact dd a{text-decoration:none;border-bottom:2px solid var(--line)}
+  .contact dd a:hover{border-color:var(--teal)}
+  form{background:var(--mist);border-radius:16px;padding:32px;display:grid;gap:16px}
+  label{font-size:14px;font-weight:600;display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+  textarea{min-height:120px;resize:vertical}
+  form .btn{border:0;cursor:pointer;justify-self:start;font-size:16px}
+  .note{font-size:13px;color:var(--steel);margin:0}
+
+
+  /* Fortinet */
+  .ftnt .wrap{display:grid;grid-template-columns:4fr 8fr;gap:8px 64px;align-items:start}
+  .ftnt .wrap>div:first-child{grid-row:span 2}
+  .ftnt .head{margin-bottom:0}
+  .ftnt .status{margin-top:24px;font-size:14px;color:var(--steel);border-left:3px solid var(--teal);padding:4px 0 4px 14px}
+  .ftnt .actions{margin-top:28px}
+  .prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+  .prod div{padding:20px 0;border-bottom:1px solid var(--line)}
+  .prod h3{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+  .prod p{margin:0;color:var(--steel);font-size:15.5px}
+  .ftnt-svc{grid-column:2;margin-top:8px}
+  .ftnt-svc h3{font-size:19px;margin:24px 0 12px}
+  .ftnt-svc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+  .ftnt-svc li{padding-left:22px;position:relative;font-size:16px}
+  .ftnt-svc li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--teal)}
+  .legal{display:grid;gap:2px}
+  @media (max-width:960px){.ftnt .wrap{grid-template-columns:1fr;gap:32px}.ftnt-svc{grid-column:1}}
+  @media (max-width:760px){.prod,.ftnt-svc ul{grid-template-columns:1fr}}
+
+  /* ===== Color ===== */
+  .ico{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;margin-bottom:16px}
+  .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ico.t{background:var(--teal-tint);color:var(--teal)}
+  .ico.c{background:var(--cobalt-tint);color:var(--cobalt)}
+  .ico.s{background:#FDF1D8;color:#B07A12}
+
+  .hero{background:linear-gradient(180deg,#F3F7FD 0%,#fff 100%);position:relative;overflow:hidden;border-bottom:0}
+  .hero::before{content:"";position:absolute;right:-180px;top:-140px;width:640px;height:640px;border-radius:50%;border:90px solid var(--teal-tint);opacity:.9}
+  .hero::after{content:"";position:absolute;right:120px;bottom:-220px;width:420px;height:420px;border-radius:50%;background:var(--cobalt-tint)}
+  .hero .wrap{position:relative;z-index:1}
+  h1 .con{color:var(--cobalt)}
+  .btn.ghost{background:#fff}
+  .svc-index a{background:#fff;border:1px solid var(--line)}
+  .svc-index li:nth-child(odd) a:hover{background:var(--teal-tint);border-color:var(--teal);color:var(--teal)}
+  .svc-index li:nth-child(even) a:hover{background:var(--cobalt-tint);border-color:var(--cobalt);color:var(--cobalt)}
+  .badge{background:#fff}
+
+  .panel{background:linear-gradient(160deg,#132B4B 0%,#10233D 60%,#0F2C3A 100%);border:1px solid #24405F}
+
+  .sec{background:radial-gradient(900px 500px at 90% 0%,rgba(47,98,216,.28),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(63,181,168,.18),transparent 60%),var(--ink)}
+  .sec-col:nth-child(2) .law{color:var(--cobalt-lt);border-color:rgba(127,163,245,.45)}
+  .sec-col:nth-child(2) li::before{filter:hue-rotate(40deg) saturate(1.6)}
+  .sec-col{background:rgba(255,255,255,.03)}
+
+  .ftnt{background:var(--teal-tint)}
+  .ftnt .prod{border-top-color:rgba(28,124,125,.3)}
+  .ftnt .prod div{border-bottom-color:rgba(28,124,125,.25)}
+  .ftnt .status{background:#fff;border-radius:0 10px 10px 0;padding:12px 14px 12px 16px}
+
+  .svc:nth-child(even) .tag{color:var(--cobalt)}
+  .svc:nth-child(even) li::before{background:var(--cobalt)}
+
+  .brands{background:var(--cobalt)}
+  .brands p{color:#D6E1FB}
+  .brands li{color:#fff}
+  .brands li small{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}
+
+  .steps li:nth-child(1){border-top-color:var(--teal)}
+  .steps li:nth-child(2){border-top-color:#2770A6}
+  .steps li:nth-child(3){border-top-color:var(--cobalt)}
+  .steps li:nth-child(4){border-top-color:var(--ink)}
+  .steps li{border-top-width:4px}
+
+  .why{background:linear-gradient(180deg,var(--cobalt-tint),#F4F7FD)}
+  .why-item{background:#fff;border-radius:14px;padding:26px;box-shadow:0 1px 0 rgba(16,35,61,.06)}
+  .why-grid{gap:20px}
+
+  form{background:linear-gradient(160deg,var(--teal-tint),var(--cobalt-tint))}
+  .portal-box{background:var(--cobalt-tint);border-color:transparent}
+
+  footer{background:var(--ink);color:#A9B9CA;border-top:0}
+  footer .legal strong{color:#fff!important}
+  footer a{color:#fff}
+  @media (max-width:760px){.hero::before{width:420px;height:420px;border-width:60px;right:-220px;top:-120px}.hero::after{display:none}}
+  footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--steel)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* Responsive */
+  @media (max-width:960px){
+    .hero .wrap,.contact .wrap{grid-template-columns:1fr;gap:48px}
+    .svc{grid-template-columns:1fr;gap:16px}
+    .steps{grid-template-columns:1fr 1fr}
+    .why-grid{grid-template-columns:1fr;gap:32px}
+    .sec-grid{grid-template-columns:1fr}
+    .essential{grid-template-columns:1fr;gap:14px}
+  }
+  @media (max-width:1000px){
+    .menu-toggle{display:block}
+    nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:16px 24px 24px;gap:16px;border-bottom:1px solid var(--line)}
+    nav.open ul{display:flex}
+  }
+  @media (max-width:760px){
+    .hero{padding:56px 0 64px}
+    section.block{padding:64px 0}
+    .svc ul,.steps{grid-template-columns:1fr}
+    form{padding:22px}
+    .sec-col{padding:24px}
+    .essential{padding:24px}
+  }
+  footer{background:var(--ink);color:#A9B9CA;border-top:0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="ConVos SpA, inicio">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10233D"/><path d="M41 22a14 14 0 1 0 0 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="32" r="4" fill="#3FB5A8"/></svg>
+      ConVos <small>SpA</small>
+    </a>
+    <nav id="nav" aria-label="Principal">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
+      <ul id="menu">
+        <li><a href="#seguridad">Ciberseguridad</a></li>
+        <li><a href="#fortinet">Fortinet</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#por-que">Por qué ConVos</a></li>
+        <li><a class="portal" href="https://portal.convos.cl" rel="noopener">Portal de clientes</a></li>
+        <li><a class="btn" href="#contacto">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1><span class="con">Tecnología segura,</span>con vos.</h1>
+        <p class="lead">Protegemos la información de tu empresa y te ayudamos a cumplir la nueva ley de protección de datos personales. Ciberseguridad, monitoreo, respaldos, licencias y software a medida, con un solo equipo que responde.</p>
+        <div class="actions">
+          <a class="btn" href="#contacto">Solicitar cotización</a>
+          <a class="btn ghost" href="#seguridad">Ciberseguridad y cumplimiento</a>
+        </div>
+        <ul class="svc-index" aria-label="Servicios">
+          <li><a href="#seguridad">Ciberseguridad</a></li>
+          <li><a href="#seguridad">Ley de datos 21.719</a></li>
+          <li><a href="#fortinet">Administración Fortinet</a></li>
+          <li><a href="#licencias">Licencias</a></li>
+          <li><a href="#configuracion">Configuración</a></li>
+          <li><a href="#monitoreo">Monitoreo</a></li>
+          <li><a href="#respaldos">Respaldos Veeam</a></li>
+          <li><a href="#desarrollo">Software a medida</a></li>
+          <li><a href="#llave-en-mano">Llave en mano</a></li>
+        </ul>
+        <div class="badges">
+        <div class="badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1C7C7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/></svg>
+          <span><strong>Más de 20 años de experiencia</strong>Profesionales en seguridad e infraestructura</span>
+        </div>
+        <div class="badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1C7C7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          <span><strong>Prestadores de servicios esenciales</strong>Ley 21.663, Marco de Ciberseguridad</span>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block sec" id="seguridad">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="title">Ciberseguridad y cumplimiento, nuestro foco</h2>
+        <p>Nuestros profesionales suman más de 20 años de experiencia en seguridad: firewalls, WAF, monitoreo de eventos y respuesta a incidentes. Hoy proteger los datos no es solo una buena práctica, también es una obligación legal. Te acompañamos en ambas.</p>
+      </div>
+
+      <div class="sec-grid">
+        <div class="sec-col">
+          <span class="law">Prevención, detección y respuesta</span>
+          <h3>Ciberseguridad</h3>
+          <p>Reducimos la superficie de ataque, detectamos lo que pasa en tu red y respondemos rápido cuando algo ocurre.</p>
+          <ul>
+            <li>Evaluación de vulnerabilidades y endurecimiento de equipos</li>
+            <li>Firewalls FortiGate, VPN seguras con OpenVPN y segmentación de red</li>
+            <li>Monitoreo de eventos con Wazuh (SIEM) y respuesta automática con Shuffle (SOAR)</li>
+            <li>Protección de equipos con antivirus y EDR</li>
+            <li>Doble factor de autenticación y gestión de accesos</li>
+            <li>Respaldos inmutables contra ransomware</li>
+            <li>Plan de respuesta a incidentes</li>
+          </ul>
+        </div>
+
+        <div class="sec-col">
+          <span class="law">Ley 21.719</span>
+          <h3>Apoyo al cumplimiento de la ley de protección de datos</h3>
+          <p>La nueva ley crea la Agencia de Protección de Datos Personales, con facultad de fiscalizar y multar. Te ayudamos a preparar tu empresa en lo técnico y organizacional.</p>
+          <ul>
+            <li>Diagnóstico de brechas frente a la ley</li>
+            <li>Inventario de datos y registro de actividades de tratamiento</li>
+            <li>Medidas de seguridad técnicas y organizativas</li>
+            <li>Procedimiento para detectar y notificar vulneraciones</li>
+            <li>Gestión de derechos de los titulares (acceso, rectificación, supresión)</li>
+            <li>Revisión de proveedores que tratan datos por ti</li>
+            <li>Capacitación a tu equipo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="essential">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3FB5A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <div>
+          <h3>Somos prestadores de servicios esenciales</h3>
+          <p>Como prestadores de servicios de tecnología de la información gestionados por terceros, estamos sujetos a la Ley 21.663 Marco de Ciberseguridad. Aplicamos en nuestra propia operación las mismas exigencias que implementamos para ti: gestión de riesgos, continuidad operacional y reporte de incidentes.</p>
+        </div>
+      </div>
+      <p class="fine">El apoyo en cumplimiento es técnico y organizacional; para materias jurídicas trabajamos en conjunto con tu asesor legal.</p>
+    </div>
+  </section>
+
+  <section class="block ftnt" id="fortinet">
+    <div class="wrap">
+      <div>
+        <div class="head">
+          <h2 class="title">Configuración y administración Fortinet</h2>
+          <p>Hoy configuramos y administramos equipos Fortinet que tu empresa ya tiene o compra a través de su proveedor. Nuestro equipo tiene años de experiencia operando FortiGate en producción.</p>
+        </div>
+        <p class="status">Estamos en proceso de incorporación al Fortinet Partner Program para también vender equipos y licencias de la marca. Mientras tanto, te ayudamos a definir qué comprar y a quién.</p>
+        <div class="actions"><a class="btn" href="#contacto">Cotizar configuración Fortinet</a></div>
+      </div>
+
+      <div class="prod">
+        <div><h3>FortiGate</h3><p>Puesta en marcha, políticas de firewall, perfiles de seguridad y actualizaciones de firmware.</p></div>
+        <div><h3>VPN y SD-WAN</h3><p>Acceso remoto seguro para usuarios y enlaces entre sucursales.</p></div>
+        <div><h3>Doble factor de autenticación</h3><p>FortiAuthenticator y FortiToken para la VPN y otras aplicaciones.</p></div>
+        <div><h3>FortiAnalyzer</h3><p>Registros centralizados, reportes y revisión de eventos de seguridad.</p></div>
+        <div><h3>FortiSwitch y FortiAP</h3><p>Red cableada e inalámbrica administrada desde el FortiGate.</p></div>
+        <div><h3>FortiClient</h3><p>Conexión segura y control de los equipos de los usuarios.</p></div>
+      </div>
+
+      <div class="ftnt-svc">
+        <h3>Qué incluye la administración</h3>
+        <ul>
+          <li>Instalación y migración de firewalls</li>
+          <li>Revisión y endurecimiento de configuración</li>
+          <li>Cambios de políticas y accesos a pedido</li>
+          <li>Actualizaciones de firmware planificadas</li>
+          <li>Monitoreo de eventos y alertas</li>
+          <li>Respaldo de configuración y documentación</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="title">Lo que hacemos</h2>
+        <p>Servicios que se complementan: el software que usas, la infraestructura que lo sostiene, la protección de tus datos y las herramientas que tu negocio necesita.</p>
+      </div>
+
+      <div class="services">
+        <article class="svc" id="licencias">
+          <div>
+            <span class="ico t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M4 12h16"/></svg></span>
+            <h3>Licenciamiento de software</h3>
+            <p class="tag">Compra, renovación y administración</p>
+          </div>
+          <div>
+            <p>Te ayudamos a elegir la licencia correcta, sin pagar de más ni quedar fuera de norma. Gestionamos renovaciones y te avisamos antes de que venzan.</p>
+            <ul>
+              <li>Microsoft 365 y Windows Server</li>
+              <li>Software de respaldo y seguridad</li>
+              <li>Antivirus y EDR ESET</li>
+              <li>Licencias Veeam</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc" id="configuracion">
+          <div>
+            <span class="ico c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>
+            <h3>Configuración e implementación</h3>
+            <p class="tag">Equipos, redes y servicios bien configurados</p>
+          </div>
+          <div>
+            <p>Instalamos y configuramos tu infraestructura siguiendo buenas prácticas de seguridad, y dejamos todo documentado para que no dependas de nadie.</p>
+            <ul>
+              <li>Firewalls FortiGate y VPN</li>
+              <li>Redes, switches y Wi-Fi</li>
+              <li>Servidores Windows y Linux, OpenVPN</li>
+              <li>Microsoft 365 y correo</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc" id="monitoreo">
+          <div>
+            <span class="ico t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+            <h3>Monitoreo</h3>
+            <p class="tag">Alertas antes de que el problema llegue a tu equipo</p>
+          </div>
+          <div>
+            <p>Vigilamos servidores, enlaces, firewalls y respaldos. Cuando algo falla o se ve sospechoso, recibimos la alerta y actuamos, con reportes periódicos del estado de tu plataforma.</p>
+            <ul>
+              <li>Disponibilidad de servidores y enlaces</li>
+              <li>Eventos de seguridad y accesos</li>
+              <li>Estado de respaldos y licencias</li>
+              <li>Reportes mensuales</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc" id="respaldos">
+          <div>
+            <span class="ico c"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>
+            <h3>Respaldos con Veeam</h3>
+            <p class="tag">Diseño, implementación y monitoreo</p>
+          </div>
+          <div>
+            <p>Respaldamos servidores, máquinas virtuales y Microsoft 365, con copias fuera del sitio y pruebas de restauración periódicas. Si algo falla, recuperas tus datos.</p>
+            <ul>
+              <li>Servidores físicos y virtuales</li>
+              <li>Respaldo de Microsoft 365</li>
+              <li>Copias inmutables contra ransomware</li>
+              <li>Pruebas de restauración</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc" id="desarrollo">
+          <div>
+            <span class="ico t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+            <h3>Desarrollo de software a medida</h3>
+            <p class="tag">Sistemas hechos para tu forma de trabajar</p>
+          </div>
+          <div>
+            <p>Cuando ningún producto del mercado calza, lo construimos. Levantamos tus procesos y desarrollamos el sistema que los resuelve, desde un portal interno hasta una plataforma para tus clientes, con seguridad desde el diseño. El código es tuyo.</p>
+            <ul>
+              <li>Aplicaciones web y móviles</li>
+              <li>Integraciones y APIs</li>
+              <li>Automatización de procesos</li>
+              <li>Soporte y mantención</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc" id="llave-en-mano">
+          <div>
+            <span class="ico c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M17 5l2 2M15 7l2 2"/></svg></span>
+            <h3>Proyectos llave en mano</h3>
+            <p class="tag">Un solo responsable, de la idea a la operación</p>
+          </div>
+          <div>
+            <p>Nos encargamos del proyecto completo: diseño, compra de equipos y licencias, instalación, puesta en marcha y capacitación. Recibes la solución funcionando, a precio y plazo acordados.</p>
+            <ul>
+              <li>Oficinas y sucursales nuevas</li>
+              <li>Migraciones a Microsoft 365</li>
+              <li>Renovación de seguridad perimetral</li>
+              <li>Plataformas de respaldo completas</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="brands" aria-label="Fabricantes con los que trabajamos">
+    <div class="wrap">
+      <p>Productos y plataformas con los que trabajamos.</p>
+      <ul>
+        <li>Microsoft</li>
+        <li>Fortinet <small>configuración y administración</small></li>
+        <li>ESET</li>
+        <li>Veeam</li>
+        <li>Wazuh</li>
+        <li>Shuffle</li>
+        <li>OpenVPN</li>
+        <li>Linux</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="block" id="proceso">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="title">Cómo trabajamos</h2>
+        <p>Un proceso simple, con un interlocutor claro de principio a fin.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Diagnóstico</h3><p>Revisamos lo que tienes hoy y lo que necesitas, sin costo.</p></li>
+        <li><h3>Propuesta</h3><p>Recibes una cotización clara, con alcance y plazos definidos.</p></li>
+        <li><h3>Implementación</h3><p>Instalamos, configuramos y dejamos todo documentado.</p></li>
+        <li><h3>Acompañamiento</h3><p>Monitoreamos, renovamos y respondemos cuando lo necesites.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block why" id="por-que">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="title">Por qué ConVos</h2>
+        <p>Somos una empresa chilena especializada en ciberseguridad, con profesionales de más de 20 años de experiencia en infraestructura y desarrollo.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><span class="ico t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/></svg></span><h3>Seguridad desde el diseño</h3><p>Cada licencia, configuración o sistema que entregamos pasa por una mirada de seguridad y de protección de datos.</p></div>
+        <div class="why-item"><span class="ico c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/></svg></span><h3>Más de 20 años de experiencia</h3><p>Profesionales con dos décadas en ciberseguridad, redes, servidores y desarrollo, en empresas de distintos rubros.</p></div>
+        <div class="why-item"><span class="ico s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Trato directo</h3><p>Hablas con quien hace el trabajo, no con un call center. Respuestas rápidas y en tu idioma.</p></div>
+        <div class="why-item"><span class="ico t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><h3>Todo en un lugar</h3><p>Licencias, configuración, monitoreo, respaldos y software con un mismo proveedor, una sola factura y un solo contacto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contacto">
+    <div class="wrap">
+      <div>
+        <h2 class="title">Conversemos</h2>
+        <p style="color:var(--steel);font-size:18px;margin:0;max-width:30em">Cuéntanos qué necesitas y te respondemos dentro de un día hábil con una propuesta o las preguntas para prepararla.</p>
+        <dl>
+          <dt>Correo</dt>
+          <dd><a href="mailto:contacto@convos.cl">contacto@convos.cl</a></dd>
+          <dt>Teléfono y WhatsApp</dt>
+          <dd><a href="https://wa.me/56900000000">+56 9 0000 0000</a></dd>
+          <dt>Ubicación</dt>
+          <dd>Valparaíso, Chile</dd>
+        </dl>
+        <div class="portal-box">
+          <h3>¿Ya eres cliente?</h3>
+          <p>En el portal ves tus licencias y vencimientos, el estado de tus respaldos y tus solicitudes de soporte.</p>
+          <a class="btn ghost" href="https://portal.convos.cl" rel="noopener">Entrar al portal de clientes</a>
+        </div>
+      </div>
+
+      <form id="form" aria-label="Formulario de contacto">
+        <label>Nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Empresa<input name="empresa" autocomplete="organization"></label>
+        <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+        <label>Me interesa
+          <select name="servicio">
+            <option>Ciberseguridad</option>
+            <option>Cumplimiento Ley 21.719 de datos personales</option>
+            <option>Configuración y administración Fortinet</option>
+            <option>Licencias de software</option>
+            <option>Configuración e implementación</option>
+            <option>Monitoreo</option>
+            <option>Respaldos con Veeam</option>
+            <option>Desarrollo de software a medida</option>
+            <option>Proyecto llave en mano</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label>Mensaje<textarea name="mensaje" required></textarea></label>
+        <button class="btn" type="submit">Enviar consulta</button>
+        <p class="note">Al enviar se abrirá tu programa de correo con el mensaje listo.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="legal"><strong style="color:var(--ink)">ConVos SpA</strong><span>RUT 77.000.000-0</span><span>Dirección comercial, Valparaíso, Chile</span><span>© <span id="y">2026</span> ConVos SpA</span></span>
+    <a href="mailto:contacto@convos.cl">contacto@convos.cl</a>
+  </div>
+</footer>
+
+<script>
+  // Configura aquí el correo de destino del formulario
+  const DESTINO = "contacto@convos.cl";
+
+  document.getElementById("y").textContent = new Date().getFullYear();
+
+  const nav = document.getElementById("nav");
+  const toggle = nav.querySelector(".menu-toggle");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+  nav.querySelectorAll("ul a").forEach(a => a.addEventListener("click", () => {
+    nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false);
+  }));
+
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const asunto = `Consulta web: ${f.get("servicio")} – ${f.get("nombre")}`;
+    const cuerpo = `Nombre: ${f.get("nombre")}\nEmpresa: ${f.get("empresa")}\nCorreo: ${f.get("correo")}\nServicio: ${f.get("servicio")}\n\n${f.get("mensaje")}`;
+    window.location.href = `mailto:${DESTINO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  });
+</script>
+</body>
+</html>
