@@ -158,13 +158,6 @@
   .contact dd{margin:0 0 18px;font-size:19px;font-weight:600}
   .contact dd a{text-decoration:none;border-bottom:2px solid var(--line)}
   .contact dd a:hover{border-color:var(--teal)}
-  form{background:var(--mist);border-radius:16px;padding:32px;display:grid;gap:16px}
-  label{font-size:14px;font-weight:600;display:grid;gap:6px}
-  input,select,textarea{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
-  textarea{min-height:120px;resize:vertical}
-  form .btn{border:0;cursor:pointer;justify-self:start;font-size:16px}
-  .note{font-size:13px;color:var(--steel);margin:0}
 
 
   /* Fortinet */
@@ -234,7 +227,6 @@
   .why-item{background:#fff;border-radius:14px;padding:26px;box-shadow:0 1px 0 rgba(16,35,61,.06)}
   .why-grid{gap:20px}
 
-  form{background:linear-gradient(160deg,var(--teal-tint),var(--cobalt-tint))}
 
   footer{background:var(--ink);color:#A9B9CA;border-top:0}
   footer .legal strong{color:#fff!important}
@@ -261,8 +253,7 @@
     .hero{padding:56px 0 64px}
     section.block{padding:64px 0}
     .svc ul,.steps{grid-template-columns:1fr}
-    form{padding:22px}
-    .sec-col{padding:24px}
+      .sec-col{padding:24px}
     .essential{padding:24px}
   }
   footer{background:var(--ink);color:#A9B9CA;border-top:0}
@@ -310,6 +301,17 @@
   .ubu .prod{border-top-color:rgba(47,98,216,.3)}
   .ubu .prod div{border-bottom-color:rgba(47,98,216,.22)}
   .ubu .ftnt-svc li::before{background:var(--cobalt)}
+
+  /* Tarjeta de correo */
+  .contact .wrap{align-items:center}
+  .mailcard{background:linear-gradient(150deg,var(--ink) 0%,#16305A 70%,#1B3D73 100%);border-radius:20px;padding:40px;color:#DCE5EE}
+  .mc-label{margin:0 0 6px;font-size:15px;color:#A9B9CA}
+  .mc-mail{display:inline-block;font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;color:#fff;text-decoration:none;border-bottom:3px solid #FFA94D;padding-bottom:2px;overflow-wrap:anywhere}
+  .mc-mail:hover{color:#FFA94D}
+  .mc-hint{margin:18px 0 26px;color:#A9B9CA;font-size:16px;max-width:28em}
+  .mailcard .btn{background:#E07A10;border-color:#E07A10;color:#fff}
+  .mailcard .btn:hover{background:#C9690A;border-color:#C9690A}
+  @media (max-width:600px){.mailcard{padding:26px}}
 </style>
 </head>
 <body>
@@ -649,42 +651,21 @@
     <div class="wrap">
       <div>
         <h2 class="title">Conversemos</h2>
-        <p style="color:var(--steel);font-size:18px;margin:0;max-width:30em">Cuéntanos qué necesitas y te respondemos dentro de un día hábil con una propuesta o las preguntas para prepararla.</p>
+        <p style="color:var(--steel);font-size:18px;margin:0;max-width:30em">Escríbenos contándonos qué necesitas y te respondemos dentro de un día hábil con una propuesta o las preguntas para prepararla.</p>
         <dl>
-          <dt>Correo</dt>
-          <dd><a href="mailto:contacto@convos.cl">contacto@convos.cl</a></dd>
           <dt>Teléfono y WhatsApp</dt>
-          <dd><a href="https://wa.me/56900000000">+56 9 0000 0000</a></dd>
+          <dd><a href="https://wa.me/56973708604">+56 9 7370 8604</a></dd>
           <dt>Ubicación</dt>
           <dd>Valparaíso, Chile</dd>
         </dl>
       </div>
 
-      <form id="form" aria-label="Formulario de contacto">
-        <label>Nombre<input name="nombre" required autocomplete="name"></label>
-        <label>Empresa<input name="empresa" autocomplete="organization"></label>
-        <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
-        <label>Me interesa
-          <select name="servicio">
-            <option>Ciberseguridad: evaluación de seguridad</option>
-            <option>Ciberseguridad: monitoreo y respuesta</option>
-            <option>Ciberseguridad gestionada</option>
-            <option>Cumplimiento Ley 21.719 de datos personales</option>
-            <option>Configuración y administración Fortinet</option>
-            <option>Configuración y administración Ubuntu Server</option>
-            <option>Licencias de software</option>
-            <option>Configuración e implementación</option>
-            <option>Monitoreo</option>
-            <option>Respaldos con Veeam</option>
-            <option>Desarrollo de software a medida</option>
-            <option>Proyecto llave en mano</option>
-            <option>Otro</option>
-          </select>
-        </label>
-        <label>Mensaje<textarea name="mensaje" required></textarea></label>
-        <button class="btn" type="submit">Enviar consulta</button>
-        <p class="note">Al enviar se abrirá tu programa de correo con el mensaje listo.</p>
-      </form>
+      <div class="mailcard">
+        <p class="mc-label">Escríbenos a</p>
+        <a class="mc-mail" href="mailto:contacto@convos.cl?subject=Consulta%20desde%20convos.cl">contacto@convos.cl</a>
+        <p class="mc-hint">Cuéntanos el nombre de tu empresa, qué servicio te interesa y cómo podemos ayudarte.</p>
+        <a class="btn" href="mailto:contacto@convos.cl?subject=Consulta%20desde%20convos.cl">Enviar un correo</a>
+      </div>
     </div>
   </section>
 </main>
@@ -697,9 +678,6 @@
 </footer>
 
 <script>
-  // Configura aquí el correo de destino del formulario
-  const DESTINO = "contacto@convos.cl";
-
   document.getElementById("y").textContent = new Date().getFullYear();
 
   const nav = document.getElementById("nav");
@@ -712,13 +690,6 @@
     nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false);
   }));
 
-  document.getElementById("form").addEventListener("submit", e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const asunto = `Consulta web: ${f.get("servicio")} – ${f.get("nombre")}`;
-    const cuerpo = `Nombre: ${f.get("nombre")}\nEmpresa: ${f.get("empresa")}\nCorreo: ${f.get("correo")}\nServicio: ${f.get("servicio")}\n\n${f.get("mensaje")}`;
-    window.location.href = `mailto:${DESTINO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-  });
 </script>
 </body>
 </html>
