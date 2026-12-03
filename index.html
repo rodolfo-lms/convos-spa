@@ -273,6 +273,37 @@
     .essential{padding:24px}
   }
   footer{background:var(--ink);color:#A9B9CA;border-top:0}
+
+  /* Servicios de ciberseguridad */
+  .sub-title{color:#fff;font-size:24px;letter-spacing:-.02em;margin:0 0 20px}
+  .cy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .cy{background:rgba(255,255,255,.04);border:1px solid #24405F;border-radius:14px;padding:24px}
+  .cy-ico{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;background:rgba(63,181,168,.14);color:var(--teal-lt);margin-bottom:14px}
+  .cy:nth-child(even) .cy-ico{background:rgba(127,163,245,.16);color:var(--cobalt-lt)}
+  .cy-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .cy h3{color:#fff;font-size:18px;margin:0 0 6px;letter-spacing:-.01em}
+  .cy p{margin:0;color:#A9B9CA;font-size:15px}
+  .comp{margin-top:24px;display:grid;grid-template-columns:5fr 7fr;gap:40px;border:1px solid rgba(127,163,245,.4);background:rgba(47,98,216,.12);border-radius:16px;padding:32px}
+  .comp .law{display:inline-block;font-size:13px;font-weight:600;color:var(--cobalt-lt);border:1px solid rgba(127,163,245,.45);border-radius:20px;padding:3px 11px;margin-bottom:14px}
+  .comp h3{color:#fff;font-size:24px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.2}
+  .comp p{color:#A9B9CA;margin:0;font-size:16px}
+  .comp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;align-content:start}
+  .comp li{padding-left:24px;position:relative;color:#E6EDF4;font-size:15.5px}
+  .comp li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:7px;border-left:2px solid var(--cobalt-lt);border-bottom:2px solid var(--cobalt-lt);transform:rotate(-45deg)}
+
+  /* Tecnologías */
+  section.brands{padding:72px 0}
+  .brands .wrap{display:block;padding-top:0;padding-bottom:0}
+  .brands h2{color:#fff;font-size:clamp(28px,3vw,38px);letter-spacing:-.025em;margin:0 0 8px}
+  .brands .intro{color:#D6E1FB;max-width:none;margin:0 0 32px;font-size:16px}
+  .tech{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .tech div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px}
+  .tech h3{color:#D6E1FB;font-size:14px;font-weight:600;margin:0 0 10px}
+  .tech p{margin:0;display:flex;flex-wrap:wrap;gap:6px 16px;max-width:none}
+  .tech .wide{grid-column:span 2}
+  .tech span{color:#fff;font-size:20px;font-weight:700;letter-spacing:-.01em}
+  @media (max-width:960px){.cy-grid{grid-template-columns:1fr 1fr}.comp{grid-template-columns:1fr;gap:20px}.tech{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.cy-grid,.tech,.comp ul{grid-template-columns:1fr}.tech .wide{grid-column:auto}.comp{padding:22px}}
 </style>
 </head>
 <body>
@@ -308,8 +339,9 @@
           <a class="btn ghost" href="#seguridad">Ciberseguridad y cumplimiento</a>
         </div>
         <ul class="svc-index" aria-label="Servicios">
-          <li><a href="#seguridad">Ciberseguridad</a></li>
+          <li><a href="#servicios-ciberseguridad">Ciberseguridad</a></li>
           <li><a href="#seguridad">Ley de datos 21.719</a></li>
+          <li><a href="#tecnologias">Tecnologías</a></li>
           <li><a href="#fortinet">Administración Fortinet</a></li>
           <li><a href="#licencias">Licencias</a></li>
           <li><a href="#configuracion">Configuración</a></li>
@@ -339,36 +371,37 @@
         <p>Nuestros profesionales suman más de 20 años de experiencia en seguridad: firewalls, WAF, monitoreo de eventos y respuesta a incidentes. Hoy proteger los datos no es solo una buena práctica, también es una obligación legal. Te acompañamos en ambas.</p>
       </div>
 
-      <div class="sec-grid">
-        <div class="sec-col">
-          <span class="law">Prevención, detección y respuesta</span>
-          <h3>Ciberseguridad</h3>
-          <p>Reducimos la superficie de ataque, detectamos lo que pasa en tu red y respondemos rápido cuando algo ocurre.</p>
-          <ul>
-            <li>Evaluación de vulnerabilidades y endurecimiento de equipos</li>
-            <li>Firewalls FortiGate, VPN seguras con OpenVPN y segmentación de red</li>
-            <li>Monitoreo de eventos con Wazuh (SIEM) y respuesta automática con Shuffle (SOAR)</li>
-            <li>Protección de equipos con antivirus y EDR</li>
-            <li>Doble factor de autenticación y gestión de accesos</li>
-            <li>Respaldos inmutables contra ransomware</li>
-            <li>Plan de respuesta a incidentes</li>
-          </ul>
-        </div>
+      <h3 class="sub-title" id="servicios-ciberseguridad">Servicios de ciberseguridad</h3>
+      <div class="cy-grid">
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><h3>Evaluación de seguridad</h3><p>Diagnóstico de tu red, servidores y equipos. Escaneo de vulnerabilidades e informe con riesgos priorizados y cómo corregirlos.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 5v14M15 10v9"/></svg></span><h3>Seguridad perimetral</h3><p>Firewalls FortiGate, VPN con FortiGate u OpenVPN, segmentación de red y filtrado de tráfico.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3>Monitoreo y detección (SIEM)</h3><p>Centralizamos registros con Wazuh y detectamos intentos de intrusión, cambios sospechosos y equipos vulnerables.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Respuesta automatizada (SOAR)</h3><p>Con Shuffle bloqueamos IPs atacantes, aislamos amenazas y notificamos en segundos, sin esperar intervención manual.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Protección de equipos</h3><p>Antivirus y EDR ESET en estaciones y servidores, con administración centralizada y alertas.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><h3>Protección de aplicaciones web</h3><p>Firewall de aplicaciones (WAF) con ModSecurity y endurecimiento de servidores Ubuntu y Linux.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M17 5l2 2M15 7l2 2"/></svg></span><h3>Identidades y accesos</h3><p>Doble factor de autenticación, cuentas con mínimos privilegios y revisión periódica de accesos.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><h3>Respaldo contra ransomware</h3><p>Copias inmutables y fuera del sitio con Veeam, con pruebas de restauración para volver a operar rápido.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><h3>Respuesta a incidentes</h3><p>Plan de respuesta, contención y análisis cuando ocurre un incidente, y apoyo en el reporte que exige la Ley 21.663.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><h3>Políticas y gobierno de seguridad</h3><p>Políticas, procedimientos y gestión de riesgos para cumplir la Ley Marco de Ciberseguridad.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.9 2.6 2.6 3 5.2"/></svg></span><h3>Concientización</h3><p>Capacitación y simulaciones de phishing para que tu equipo reconozca los engaños más comunes.</p></div>
+          <div class="cy"><span class="cy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Ciberseguridad gestionada</h3><p>Un servicio mensual que reúne monitoreo, actualizaciones, revisión de alertas y reportes de estado.</p></div>
+      </div>
 
-        <div class="sec-col">
+      <div class="comp">
+        <div>
           <span class="law">Ley 21.719</span>
           <h3>Apoyo al cumplimiento de la ley de protección de datos</h3>
           <p>La nueva ley crea la Agencia de Protección de Datos Personales, con facultad de fiscalizar y multar. Te ayudamos a preparar tu empresa en lo técnico y organizacional.</p>
-          <ul>
-            <li>Diagnóstico de brechas frente a la ley</li>
-            <li>Inventario de datos y registro de actividades de tratamiento</li>
-            <li>Medidas de seguridad técnicas y organizativas</li>
-            <li>Procedimiento para detectar y notificar vulneraciones</li>
-            <li>Gestión de derechos de los titulares (acceso, rectificación, supresión)</li>
-            <li>Revisión de proveedores que tratan datos por ti</li>
-            <li>Capacitación a tu equipo</li>
-          </ul>
         </div>
+        <ul>
+          <li>Diagnóstico de brechas frente a la ley</li>
+          <li>Inventario de datos y registro de actividades de tratamiento</li>
+          <li>Medidas de seguridad técnicas y organizativas</li>
+          <li>Procedimiento para detectar y notificar vulneraciones</li>
+          <li>Gestión de derechos de los titulares</li>
+          <li>Revisión de proveedores que tratan datos por ti</li>
+          <li>Capacitación a tu equipo</li>
+        </ul>
       </div>
 
       <div class="essential">
@@ -529,22 +562,21 @@
     </div>
   </section>
 
-  <div class="brands" aria-label="Fabricantes con los que trabajamos">
+  <section class="brands" id="tecnologias" aria-label="Tecnologías que usamos">
     <div class="wrap">
-      <p>Productos y plataformas con los que trabajamos.</p>
-      <ul>
-        <li>Microsoft</li>
-        <li>Fortinet <small>configuración y administración</small></li>
-        <li>ESET</li>
-        <li>Veeam</li>
-        <li>Wazuh</li>
-        <li>Shuffle</li>
-        <li>OpenVPN</li>
-        <li>Linux</li>
-      </ul>
+      <h2>Tecnologías que usamos</h2>
+      <p class="intro">Trabajamos con plataformas probadas, comerciales y de código abierto. En Fortinet ofrecemos configuración y administración.</p>
+      <div class="tech">
+        <div><h3>Seguridad perimetral</h3><p><span>Fortinet</span> <span>OpenVPN</span></p></div>
+        <div><h3>Detección y respuesta</h3><p><span>Wazuh</span> <span>Shuffle</span></p></div>
+        <div><h3>Antivirus y EDR</h3><p><span>ESET</span></p></div>
+        <div><h3>Protección web</h3><p><span>ModSecurity</span> <span>Apache</span></p></div>
+        <div><h3>Respaldos</h3><p><span>Veeam</span></p></div>
+        <div class="wide"><h3>Sistemas y plataformas</h3><p><span>Ubuntu</span> <span>Linux</span> <span>Windows Server</span> <span>Docker</span></p></div>
+        <div><h3>Productividad y nube</h3><p><span>Microsoft 365</span></p></div>
+      </div>
     </div>
-  </div>
-
+  </section>
   <section class="block" id="proceso">
     <div class="wrap">
       <div class="head">
@@ -601,7 +633,9 @@
         <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
         <label>Me interesa
           <select name="servicio">
-            <option>Ciberseguridad</option>
+            <option>Ciberseguridad: evaluación de seguridad</option>
+            <option>Ciberseguridad: monitoreo y respuesta</option>
+            <option>Ciberseguridad gestionada</option>
             <option>Cumplimiento Ley 21.719 de datos personales</option>
             <option>Configuración y administración Fortinet</option>
             <option>Licencias de software</option>
