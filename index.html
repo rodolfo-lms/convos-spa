@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ConVos SpA · Licencias, respaldos Veeam y desarrollo de software</title>
 <meta name="description" content="ConVos SpA: ciberseguridad, apoyo al cumplimiento de la Ley 21.719 de protección de datos, licencias, monitoreo, respaldos con Veeam y desarrollo de software a medida en Chile.">
-<meta property="og:title" content="ConVos SpA · Tecnología con vos">
+<meta property="og:title" content="ConVos SpA · Tecnología segura, con vos">
 <meta property="og:description" content="Ciberseguridad, cumplimiento de la ley de datos, respaldos y desarrollo a medida para empresas en Chile.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#10233D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310233D'/%3E%3Cpath d='M41 22a14 14 0 1 0 0 20' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='32' r='4' fill='%233FB5A8'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310233D'/%3E%3Cpath d='M41 22a14 14 0 1 0 0 20' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='32' r='4' fill='%23E07A10'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -51,15 +51,9 @@
   .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   .btn.ghost:hover{border-color:var(--ink);background:transparent}
   nav .btn{color:#fff;padding:9px 16px}
-  nav .portal{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;border:1px solid var(--line);border-radius:var(--r);padding:8px 14px}
-  nav .portal::before{content:"";width:12px;height:12px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310233D' stroke-width='2.6' stroke-linecap='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
-  nav .portal:hover{border-color:var(--ink)}
   .svc-index{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
   .svc-index a{display:inline-block;text-decoration:none;font-size:14px;font-weight:500;color:var(--steel);background:var(--mist);border-radius:20px;padding:6px 13px}
   .svc-index a:hover{color:var(--ink);background:var(--line)}
-  .portal-box{margin-top:32px;padding:22px 24px;border:1px solid var(--line);border-radius:12px}
-  .portal-box h3{margin:0 0 4px;font-size:18px}
-  .portal-box p{margin:0 0 14px;color:var(--steel);font-size:15px}
   .svc{scroll-margin-top:84px}
   .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
 
@@ -203,7 +197,7 @@
   .hero::before{content:"";position:absolute;right:-180px;top:-140px;width:640px;height:640px;border-radius:50%;border:90px solid var(--teal-tint);opacity:.9}
   .hero::after{content:"";position:absolute;right:120px;bottom:-220px;width:420px;height:420px;border-radius:50%;background:var(--cobalt-tint)}
   .hero .wrap{position:relative;z-index:1}
-  h1 .con{color:var(--cobalt)}
+  h1 .con{color:var(--ink)}
   .btn.ghost{background:#fff}
   .svc-index a{background:#fff;border:1px solid var(--line)}
   .svc-index li:nth-child(odd) a:hover{background:var(--teal-tint);border-color:var(--teal);color:var(--teal)}
@@ -241,7 +235,6 @@
   .why-grid{gap:20px}
 
   form{background:linear-gradient(160deg,var(--teal-tint),var(--cobalt-tint))}
-  .portal-box{background:var(--cobalt-tint);border-color:transparent}
 
   footer{background:var(--ink);color:#A9B9CA;border-top:0}
   footer .legal strong{color:#fff!important}
@@ -304,6 +297,13 @@
   .tech span{color:#fff;font-size:20px;font-weight:700;letter-spacing:-.01em}
   @media (max-width:960px){.cy-grid{grid-template-columns:1fr 1fr}.comp{grid-template-columns:1fr;gap:20px}.tech{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.cy-grid,.tech,.comp ul{grid-template-columns:1fr}.tech .wide{grid-column:auto}.comp{padding:22px}}
+
+  /* Marca ConVos: Con en azul, Vos en naranjo */
+  .cv .c{color:#2F62D8}
+  .cv .v{color:#E07A10}
+  .sec .cv .c,footer .cv .c{color:#8FB0FF}
+  .sec .cv .v,footer .cv .v{color:#FFA94D}
+  nav .cv .c{color:#2F62D8} nav .cv .v{color:#E07A10}
 </style>
 </head>
 <body>
@@ -311,17 +311,15 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="ConVos SpA, inicio">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10233D"/><path d="M41 22a14 14 0 1 0 0 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="32" r="4" fill="#3FB5A8"/></svg>
-      ConVos <small>SpA</small>
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10233D"/><path d="M41 22a14 14 0 1 0 0 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="32" r="4" fill="#E07A10"/></svg>
+      <span class="cv"><span class="c">Con</span><span class="v">Vos</span></span> <small>SpA</small>
     </a>
     <nav id="nav" aria-label="Principal">
       <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
       <ul id="menu">
         <li><a href="#seguridad">Ciberseguridad</a></li>
-        <li><a href="#fortinet">Fortinet</a></li>
         <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#por-que">Por qué ConVos</a></li>
-        <li><a class="portal" href="https://portal.convos.cl" rel="noopener">Portal de clientes</a></li>
+                <li><a href="#por-que">Por qué <span class="cv"><span class="c">Con</span><span class="v">Vos</span></span></a></li>
         <li><a class="btn" href="#contacto">Contáctanos</a></li>
       </ul>
     </nav>
@@ -332,7 +330,7 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1><span class="con">Tecnología segura,</span>con vos.</h1>
+        <h1><span class="con">Tecnología segura,</span><span class="cv"><span class="c">Con</span> <span class="v">Vos</span></span>.</h1>
         <p class="lead">Protegemos la información de tu empresa y te ayudamos a cumplir la nueva ley de protección de datos personales. Ciberseguridad, monitoreo, respaldos, licencias y software a medida, con un solo equipo que responde.</p>
         <div class="actions">
           <a class="btn" href="#contacto">Solicitar cotización</a>
@@ -595,7 +593,7 @@
   <section class="block why" id="por-que">
     <div class="wrap">
       <div class="head">
-        <h2 class="title">Por qué ConVos</h2>
+        <h2 class="title">Por qué <span class="cv"><span class="c">Con</span><span class="v">Vos</span></span></h2>
         <p>Somos una empresa chilena especializada en ciberseguridad, con profesionales de más de 20 años de experiencia en infraestructura y desarrollo.</p>
       </div>
       <div class="why-grid">
@@ -620,11 +618,6 @@
           <dt>Ubicación</dt>
           <dd>Valparaíso, Chile</dd>
         </dl>
-        <div class="portal-box">
-          <h3>¿Ya eres cliente?</h3>
-          <p>En el portal ves tus licencias y vencimientos, el estado de tus respaldos y tus solicitudes de soporte.</p>
-          <a class="btn ghost" href="https://portal.convos.cl" rel="noopener">Entrar al portal de clientes</a>
-        </div>
       </div>
 
       <form id="form" aria-label="Formulario de contacto">
@@ -657,7 +650,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="legal"><strong style="color:var(--ink)">ConVos SpA</strong><span>RUT 77.000.000-0</span><span>Dirección comercial, Valparaíso, Chile</span><span>© <span id="y">2026</span> ConVos SpA</span></span>
+    <span class="legal"><strong><span class="cv"><span class="c">Con</span><span class="v">Vos</span></span> SpA</strong><span>RUT 77.000.000-0</span><span>Dirección comercial, Valparaíso, Chile</span><span>© <span id="y">2026</span> <span class="cv"><span class="c">Con</span><span class="v">Vos</span></span> SpA</span></span>
     <a href="mailto:contacto@convos.cl">contacto@convos.cl</a>
   </div>
 </footer>
